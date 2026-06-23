@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汕头美食 · 婚宴导航</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#FFF9F4;color:#4A2C3A;padding:16px;max-width:960px;margin:0 auto}
+h1{text-align:center;font-size:22px;margin:16px 0 4px;letter-spacing:2px}
+.sub{text-align:center;font-size:12px;color:#8B6B7A;margin-bottom:20px}
+.tabs{display:flex;gap:0;margin-bottom:20px;position:sticky;top:0;z-index:10;background:#FFF9F4;padding:8px 0}
+.tab{flex:1;padding:10px;text-align:center;cursor:pointer;font-size:14px;font-weight:600;border-bottom:3px solid transparent;color:#8B6B7A;transition:all 0.2s;background:white;border-radius:10px 10px 0 0}
+.tab.jp{color:#C89840}.tab.lh{color:#D06080}
+.tab.on{border-bottom-color:currentColor;background:#FFF}
+.cat{margin:20px 0 6px;padding:6px 14px;background:linear-gradient(135deg,#FF85A2,#C4738B);color:white;border-radius:8px;font-size:14px;display:inline-block}
+.cat.jp-cat{background:linear-gradient(135deg,#D4A040,#A07020)}
+.cat.lh-cat{background:linear-gradient(135deg,#D06080,#A04060)}
+table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,0.05);margin-bottom:14px;font-size:13px}
+th{background:#FFF8EC;color:#A07020;padding:8px 10px;text-align:left;font-weight:600;font-size:12px}
+.lh-panel th{background:#FFF2F6;color:#B05070}
+td{padding:8px 10px;border-bottom:1px solid #FFF0F3;vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+.note{color:#C4738B;font-size:11px;margin-top:2px}
+.addr{color:#8B6B7A;font-size:12px}
+.panel{display:none}.panel.on{display:block}
+.footer{text-align:center;color:#C4738B;font-size:11px;padding:24px;letter-spacing:1px}
+@media(max-width:600px){table{font-size:11px}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+
+<h1>💒 汕头美食 · 婚宴导航</h1>
+<div class="sub">社区老店 · 本地人吃 · 全品类覆盖</div>
+
+<div class="tabs">
+  <div class="tab jp on" id="tabJP" onclick="switchPanel('jp')">🏛️ 金平区</div>
+  <div class="tab lh" id="tabLH" onclick="switchPanel('lh')">🌆 龙湖区</div>
+</div>
+
+<!-- ====== 金平区 ====== -->
+<div class="panel on" id="panelJP">
+
+<span class="cat jp-cat">🐂 牛肉火锅</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>杏花吴记牛肉火锅</td><td class="addr">金平区杏花西路16号</td><td>10:00-凌晨</td><td>汕头老牌现宰牛肉火锅，清水牛骨清汤，部位细分，人气排队老店</td></tr>
+<tr><td>八合里海记（汕樟路店）</td><td class="addr">金平区汕樟路坪西6座014</td><td>10:00-21:00</td><td>连锁发源地老店，社区店，本地食客多。上过《舌尖上的中国》<br><span class="note">✨ 五花趾、匙柄、胸口朥</span></td></tr>
+<tr><td>福合埕牛肉火锅</td><td class="addr">金平区福平路福合埕交叉口</td><td>10:00-次日02:00</td><td>老牌大排档，现切牛肉，清汤锅底，烟火气足</td></tr>
+<tr><td>龙北泛美牛肉店</td><td class="addr">金平区新龙北市场一层001号</td><td>08:00-22:00</td><td>市场档口直营，平价老牌，现宰现切，性价比高</td></tr>
+</table>
+
+<span class="cat jp-cat">🍲 卤水火锅</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>老蔡卤水火锅（老牌蔡记）</td><td class="addr">金平区汕樟路59号</td><td>11:00-次日02:00</td><td>老城大排档，矮桌烟火气，海鲜鹅类兼顾<br><span class="note">✨ 鹅掌、鲜鱿鱼、薄壳</span></td></tr>
+<tr><td>围炉夜话卤水火锅</td><td class="addr">金平区中山路130号</td><td>11:00-次日02:00</td><td>鸳鸯锅底（卤水/清汤），海鲜丰富，游客友好<br><span class="note">✨ 竹签虾、小象鼻蚌</span></td></tr>
+</table>
+
+<span class="cat jp-cat">🐔 鸡炉火锅</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>汕头鸡炉</td><td class="addr">金平区党校路</td><td>17:00-次日00:00</td><td>潮汕炭炉鸡煲，药材汤底，冬季人气高</td></tr>
+<tr><td>老山合鸡炉</td><td class="addr">金平区金环路</td><td>16:00-次日01:00</td><td>传统炭炉药材鸡汤，本地街坊常去，烟火气浓</td></tr>
+</table>
+
+<span class="cat jp-cat">🫔 肠粉</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>小吴肠粉</td><td class="addr">金平区龙眼南路椰园4幢103</td><td>08:00-13:30 / 17:00-20:00</td><td>纯米浆厚皮肠粉，大地鱼卤汁+菜脯。汕头肠粉灵魂<br><span class="note">✨ 牛肉肠粉、蚝仔肠粉</span></td></tr>
+<tr><td>三姐妹肠粉</td><td class="addr">金平区永平路28号之11</td><td>24小时</td><td>30年老店，米浆皮薄、鱼露酱汁。薄皮派代表</td></tr>
+<tr><td>侗平肠粉</td><td class="addr">金平区同平路39号</td><td>07:00-21:00</td><td>现磨米浆薄皮，番茄鱼露菜脯酱汁，本地人早餐扎堆</td></tr>
+<tr><td>老牌同平肠粉</td><td class="addr">金平区同平路</td><td>早上-中午</td><td>厚韧米浆派、家常卤汁，街坊吃了几十年</td></tr>
+</table>
+
+<span class="cat jp-cat">🥘 粿汁</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>镇平粿汁</td><td class="addr">金平区镇平路5号东侧</td><td>24小时</td><td>老卤粿汁、卤料自选。本地人说粿汁就知道是这家<br><span class="note">✨ 卤肉+大肠+卤蛋粿汁</span></td></tr>
+</table>
+
+<span class="cat jp-cat">🍜 粿条面 · 炒粿条</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>老二炒粿</td><td class="addr">金平区福平路信逸雅园5栋105</td><td>10:00-21:00</td><td>福平路锅气之王。湿炒牛肉粿、芥兰、配苦瓜汤</td></tr>
+<tr><td>忠记牛肉</td><td class="addr">金平区中山路</td><td>约10:00-21:00</td><td>中山路老牌烟火档，湿炒牛肉粿、沙茶粿</td></tr>
+</table>
+
+<span class="cat jp-cat">🥓 促肉（火足肉）</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>东记促肉粿条面</td><td class="addr">金平区岐山路81号教师楼甲座104</td><td>08:00-凌晨01:30</td><td>竹蔗骨汤底，鲜猪肉/猪杂猛火快汆，配粿条/干面、蒜头油</td></tr>
+<tr><td>白程促肉（华坞）</td><td class="addr">金平区华坞片区</td><td>凌晨-中午</td><td>20多年老店，凌晨新鲜猪肉到店即汆。干面+促肉汤标配<br><span class="note">💡 越早越鲜</span></td></tr>
+</table>
+
+<span class="cat jp-cat">🦆 卤鹅（狮头鹅）</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>春梅里卤鹅（黄岗路总店）</td><td class="addr">金平区黄岗路3号</td><td>09:00-19:00</td><td>47年老店总舵。狮头鹅粉肝绵密入口即化，蘸蒜蓉醋<br><span class="note">💡 总店晚7点关！中午去</span></td></tr>
+<tr><td>春梅里卤鹅（龙眼南店）</td><td class="addr">金平区龙眼园北区78幢109</td><td>10:30-24:00</td><td>47年老店分店。营业到深夜，粉肝限量</td></tr>
+</table>
+
+<span class="cat jp-cat">🥟 蚝烙 · 无米粿 · 鲎粿</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>福合沟无米粿</td><td class="addr">金平区福平路20号</td><td>09:30-23:30</td><td>潮汕炸物一站式：无米粿、鲎粿、蚝烙（猪油脆边蘸鱼露）<br><span class="note">💡 蚝烙猪油煎是灵魂！鲎粿潮汕独有</span></td></tr>
+<tr><td>龙眼老姨炸粿</td><td class="addr">金平区龙眼南路菊园巷口</td><td>约14:00-18:00</td><td>老姨现炸现卖。无米粿、菜头丸、炸芋丸</td></tr>
+</table>
+
+<span class="cat jp-cat">🐷 猪肠胀糯米</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>乌桥老牌猪肠胀糯米</td><td class="addr">金平区乌桥同济直路22号104</td><td>10:30-19:30</td><td>乌桥岛传奇。猪肠灌糯米香菇花生蒸熟淋甜酱，配猪肚汤</td></tr>
+</table>
+
+<span class="cat jp-cat">🦀 生腌 · 打冷（宵夜）</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>金二顺潮汕生腌</td><td class="addr">金平区龙眼路80号一楼</td><td>11:00-01:30</td><td>"潮汕毒药"——生腌虾蟹蚝皮皮虾，果冻口感，配白粥<br><span class="note">💡 第一次少点，必须配白粥</span></td></tr>
+<tr><td>福平路老打冷档</td><td class="addr">金平区福平路（路边档口）</td><td>约18:00-凌晨</td><td>路边打冷档，白粥配生腌/鱼饭/卤水。无招牌<br><span class="note">💡 看到不锈钢盆摆满菜就是了</span></td></tr>
+</table>
+
+<span class="cat jp-cat">🍨 甜汤 · 糖水</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>老福平杏仁芝麻茶</td><td class="addr">金平区福平路（近福合沟）</td><td>08:00-18:00</td><td>浓稠挂杯。可双拼——一半白一半黑</td></tr>
+<tr><td>共和老洪豆花草粿</td><td class="addr">金平区共和路（近黄岗路）</td><td>14:00-22:00</td><td>豆花扎实有嚼劲（≠嫩滑型），红糖清甜<br><span class="note">💡 汕头豆花偏扎实，很特别</span></td></tr>
+</table>
+
+<span class="cat jp-cat">🥩 牛肉丸（伴手礼）</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>福平路菜市场牛肉丸档</td><td class="addr">金平区福平路菜市场内</td><td>早上-中午</td><td>比景区便宜30%，真空包装当伴手礼</td></tr>
+<tr><td>珠鹏牛肉丸（菊园市场）</td><td class="addr">金平区菊园市场内</td><td>早上-中午</td><td>纯手打Q弹，真空包装带走</td></tr>
+</table>
+
+<span class="cat jp-cat">🏛️ 景点</span>
+<table>
+<tr><th>名称</th><th>地址</th><th>时间</th><th>简介</th></tr>
+<tr><td>小公园景点群</td><td class="addr">金平区小公园步行圈</td><td>开埠馆 周一闭馆</td><td>中山纪念亭→开埠馆→侨批馆→汕头旅社→老妈宫&戏台→西堤公园→广场轮渡¥1日落<br><span class="note">💡 早上逛景点下午吃美食</span></td></tr>
+</table>
+
+</div>
+
+<!-- ====== 龙湖区 ====== -->
+<div class="panel" id="panelLH">
+
+<span class="cat lh-cat">🐂 牛肉火锅</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>贵宾牛·潮汕牛肉火锅(珠池总店)</td><td class="addr">龙湖区珠池路华兴园2幢9号</td><td>09:00-次日01:30</td><td>明档现切，屠宰场直供，营业至凌晨，沙茶酱地道</td></tr>
+<tr><td>贵宾牛·潮汕牛肉火锅(旗舰店)</td><td class="addr">龙湖区珠池路61号君汇家园1幢103号</td><td>09:00-21:30</td><td>环境舒适，包厢卡座，新鲜现切牛肉，适合聚餐</td></tr>
+<tr><td>华记牛屠鲜活牛肉火锅(屠宰场)</td><td class="addr">龙湖区汕樟北路自来水三厂旁B1-B2</td><td>10:00-23:00</td><td>自有屠宰场，现宰现卖，牛肉极鲜，市井大排档</td></tr>
+<tr><td>蔡社牛肉城</td><td class="addr">龙湖区054县道雅园乳品厂斜对面</td><td>全天营业</td><td>自有屠宰场，厚切牛肉，价格实惠，自驾友好</td></tr>
+<tr><td>鲍你牛海鲜牛肉火锅</td><td class="addr">龙湖区练江路H2座厂房102之一</td><td>10:30-22:30</td><td>牛肉+海鲜双主打，牛骨清汤，鲜活海鲜搭配</td></tr>
+</table>
+
+<span class="cat lh-cat">🍲 卤水火锅</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>欣记鹅肠火锅</td><td class="addr">龙湖区金泰庄南区18-19栋107号</td><td>10:00-22:00</td><td>鹅肠干净脆嫩，卤汤清甜，餐后甜汤解腻<br><span class="note">💡 离金涛庄步行5分钟</span></td></tr>
+<tr><td>鑫记澄海卤鹅·卤水火锅</td><td class="addr">龙湖区长江路与黄山路交叉口西北78号</td><td>11:00-24:00</td><td>数十年老卤，主打狮头鹅全件，可停车<br><span class="note">✨ 鲜鹅肠、厚切粉肝、收尾粿条吸卤汤</span></td></tr>
+<tr><td>合滋味卤水火锅</td><td class="addr">龙湖区建南花园11栋101铺面</td><td>16:30-次日04:00</td><td>深夜食堂，卤味厚重鹅杂新鲜，年轻人下班聚餐</td></tr>
+<tr><td>林三满农贸工厂火锅</td><td class="addr">龙湖区丹霞庄西区31幢</td><td>11:00-22:00</td><td>农贸自选风格，卤水火锅，食材量大新鲜</td></tr>
+<tr><td>厝味火锅(十一合店)</td><td class="addr">龙湖区十一合村中路南19巷8号</td><td>11:00-22:00</td><td>三代老卤现熬，潮汕老厝环境，狮头鹅+牛肉+海鲜</td></tr>
+</table>
+
+<span class="cat lh-cat">🐔 鸡炉火锅</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>十一合福气土鸡火锅</td><td class="addr">龙湖区十一合村</td><td>10:30-21:30</td><td>郊外走地土鸡火锅，肉质紧实，适合自驾</td></tr>
+</table>
+
+<span class="cat lh-cat">🫔 肠粉</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>丹霞老杨肠粉</td><td class="addr">龙湖区丹霞庄北区10栋104</td><td>06:00-19:00</td><td>万象城附近社区店，料足实惠，牛肉肠/蒸面</td></tr>
+<tr><td>湘宜肠粉</td><td class="addr">龙湖区碧霞庄</td><td>07:00-14:00</td><td>夫妻店，米浆适中，番茄酱汁，猪/牛肠平价</td></tr>
+</table>
+
+<span class="cat lh-cat">🥘 粿汁</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>长平老许粿汁</td><td class="addr">龙湖区丹阳东一街丹阳庄东区39栋</td><td>07:00-15:00</td><td>丹阳庄街坊店，卤汁浓郁挂碗，自选卤料<br><span class="note">💡 早上去！下午3点收</span></td></tr>
+</table>
+
+<span class="cat lh-cat">🍜 粿条面</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>老黄粿条面</td><td class="addr">龙湖区南山居委中河街东四巷1幢103</td><td>06:00-21:00</td><td>金涛庄社区老店。牛骨清汤+湿炒牛肉粿，锅气足<br><span class="note">✨ 牛骨汤粿条、湿炒牛肉粿</span></td></tr>
+</table>
+
+<span class="cat lh-cat">🥓 促肉（火足肉）</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>文强促肉（星海时代）</td><td class="addr">龙湖区泰山路82号星海时代1栋112</td><td>08:30-14:30</td><td>鲜猪杂快汆，骨汤清鲜。薏米促肉汤是招牌</td></tr>
+<tr><td>生记东墩促肉</td><td class="addr">龙湖区东墩（社区内）</td><td>凌晨-早市（约05:00-11:00）</td><td>东墩社区老店，凌晨新鲜猪肉。番茄促肉是特色</td></tr>
+</table>
+
+<span class="cat lh-cat">🍨 甜汤 · 糖水</span>
+<table>
+<tr><th>店名</th><th>地址</th><th>营业时间</th><th>简介</th></tr>
+<tr><td>老胡甜汤</td><td class="addr">龙湖区梅翠街梅园3栋103</td><td>14:00-21:00</td><td>五果汤料足汤清，落汤钱软糯香甜，姜薯汤潮汕独有<br><span class="note">💡 落汤钱现做最好吃</span></td></tr>
+</table>
+
+<span class="cat lh-cat">🏛️ 景点</span>
+<table>
+<tr><th>名称</th><th>地址</th><th>时间</th><th>简介</th></tr>
+<tr><td>星湖公园</td><td class="addr">龙湖区金环路</td><td>全天</td><td>市民公园，湖景安静。逛完来消食散步</td></tr>
+</table>
+
+</div>
+
+<div class="footer">💝 欢迎来汕头 · 愿美食与爱相伴 💝</div>
+
+<script>
+function switchPanel(dist){
+  document.getElementById('tabJP').classList.toggle('on', dist==='jp');
+  document.getElementById('tabLH').classList.toggle('on', dist==='lh');
+  document.getElementById('panelJP').classList.toggle('on', dist==='jp');
+  document.getElementById('panelLH').classList.toggle('on', dist==='lh');
+}
+</script>
+</body>
+</html>
